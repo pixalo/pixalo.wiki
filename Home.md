@@ -56,7 +56,7 @@ Choose the import method that best suits your project's build setup and requirem
 ### Basic Usage
 
 ```javascript
-import Pixalo from 'pixalo';
+import Pixalo from './src/Pixalo.js';
 
 // Initialize the engine
 const game = new Pixalo('#canvas', {
