@@ -4,15 +4,7 @@ The Grid class provides a flexible and performant grid system for 2D canvas-base
 
 The Grid class accepts a comprehensive configuration object during initialization:
 
-```
-
-## Grid Coordinate System
-
-The grid uses a coordinate system where:
-- `(0, 0)` represents the grid origin (configurable via `setOrigin`)
-- Grid cells are indexed starting from the origin
-- Positive X moves right, positive Y moves down
-- World coordinates can be converted to/from grid cell coordinates using the provided utility methodsjavascript
+```javascript
 const gridConfig = {
     enabled: true,                    // Enable/disable grid rendering
     width: 32,                        // Grid cell width
@@ -245,3 +237,11 @@ game.grid.setVisibilityRange(0.2);
 - Line rendering is limited by `maxLines` configuration to prevent performance issues at high zoom levels
 - Grid line opacity automatically adjusts based on zoom level for better visual clarity
 - Only visible grid lines within the camera viewport are rendered
+
+## Grid Coordinate System
+
+The grid uses a coordinate system where:
+- `(0, 0)` represents the grid origin (configurable via `setOrigin`)
+- Grid cells are indexed starting from the origin
+- Positive X moves right, positive Y moves down
+- World coordinates can be converted to/from grid cell coordinates using `getGridCell()` and `cellToWorld()` methods
