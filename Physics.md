@@ -33,7 +33,7 @@ const config = {
 ### `update(deltaTime): void`
 Updates the physics simulation by one step. Called automatically by the game loop.
 
-> [!WARNING]
+> [!NOTE]
 > This method is automatically called in the Pixalo class. You don't need to call this method unless you want to do customization elsewhere.
 
 | Name | Type | Default |
@@ -47,6 +47,9 @@ game.physics.update(16.67); // 60 FPS
 
 ### `addEntity(entity, config): b2Body`
 Adds an entity to the physics world and creates a physics body for it.
+
+> [!NOTE]
+> This function is automatically called when you add an entity to your game world, so you don't need to call it manually—unless you want to use it for customization purposes.
 
 | Name | Type | Default |
 |------|------|---------|
@@ -74,7 +77,7 @@ const body = game.physics.addEntity(myEntity, {
 });
 ```
 
-### `removeEntity(entity): void`
+### `removeEntity(entity): Physics`
 Removes an entity from the physics world.
 
 | Name | Type | Default |
@@ -101,7 +104,7 @@ game.physics.moveEntity(myEntity, { x: 100, y: 200 });
 game.physics.moveEntity(myEntity, { x: 10, y: -5 }, true); // Relative movement
 ```
 
-### `createMaterial(name, properties): void`
+### `createMaterial(name, properties): Physics`
 Creates a named material with specific physics properties.
 
 | Name | Type | Default |
@@ -135,7 +138,7 @@ Retrieves a material by name.
 const iceMaterial = game.physics.getMaterial('ice');
 ```
 
-### `applyForce(entity, force): void`
+### `applyForce(entity, force): Physics`
 Applies a force to an entity's center of mass.
 
 | Name | Type | Default |
@@ -148,7 +151,7 @@ Applies a force to an entity's center of mass.
 game.physics.applyForce(myEntity, { x: 100, y: -50 });
 ```
 
-### `setVelocity(entity, velocity): void`
+### `setVelocity(entity, velocity): Physics`
 Sets the linear velocity of an entity.
 
 | Name | Type | Default |
@@ -161,7 +164,7 @@ Sets the linear velocity of an entity.
 game.physics.setVelocity(myEntity, { x: 5, y: -10 });
 ```
 
-### `setVelocityLimit(entity, limit): void`
+### `setVelocityLimit(entity, limit): Physics`
 Limits the velocity of an entity to a maximum value.
 
 | Name | Type | Default |
@@ -174,7 +177,7 @@ Limits the velocity of an entity to a maximum value.
 game.physics.setVelocityLimit(myEntity, 20);
 ```
 
-### `setGravity(x, y): void`
+### `setGravity(x, y): Physics`
 Changes the world gravity and wakes up all dynamic bodies.
 
 | Name | Type | Default |
@@ -200,7 +203,7 @@ const velocity = game.physics.getBodyVelocity(myEntity);
 console.log(velocity.x, velocity.y);
 ```
 
-### `setAngularVelocity(entity, omega): void`
+### `setAngularVelocity(entity, omega): Physics`
 Sets the angular velocity (rotation speed) of an entity.
 
 | Name | Type | Default |
@@ -213,7 +216,7 @@ Sets the angular velocity (rotation speed) of an entity.
 game.physics.setAngularVelocity(myEntity, 0.5); // Rotate clockwise
 ```
 
-### `applyTorque(entity, torque): void`
+### `applyTorque(entity, torque): Physics`
 Applies rotational force to an entity.
 
 | Name | Type | Default |
@@ -226,7 +229,7 @@ Applies rotational force to an entity.
 game.physics.applyTorque(myEntity, 10);
 ```
 
-### `applyImpulse(entity, impulse, point): void`
+### `applyImpulse(entity, impulse, point): Physics`
 Applies an instantaneous impulse to an entity.
 
 | Name | Type | Default |
@@ -253,7 +256,7 @@ Checks if a physics body is awake (active).
 const isAwake = game.physics.isBodyAwake(myEntity);
 ```
 
-### `setBodyAwake(entity, awake): void`
+### `setBodyAwake(entity, awake): Physics`
 Sets the awake state of a physics body.
 
 | Name | Type | Default |
@@ -266,7 +269,7 @@ Sets the awake state of a physics body.
 game.physics.setBodyAwake(myEntity, true);
 ```
 
-### `setBodyProperties(entity, properties): void`
+### `setBodyProperties(entity, properties): Physics`
 Updates the physics properties of an entity's body.
 
 | Name | Type | Default |
