@@ -23,7 +23,7 @@ const game = new Pixalo('#canvas', {
 - `Flexibility`: Most parameters are optional and come with default values.
 - `Configuration Merging`: If selector is an object, it will be merged with the config.
 - `Worker Environment`: The worker parameter is automatically detected.
-- `Advanced Settings`: Each of the `grids`, `physics`, `collision`, and `camera` systems can be defined as complex objects with detailed configurations.
+- `Advanced Settings`: Each of the [`grid`](https://github.com/pixalo/pixalo/wiki/Grid), [`physics`](https://github.com/pixalo/pixalo/wiki/Physics), [`collision`](https://github.com/pixalo/pixalo/wiki/Collision), and [`camera`](https://github.com/pixalo/pixalo/wiki/Camera) systems can be defined as complex objects with detailed configurations.
 
 > An initialization is performed here. Note that the `game` variable is used throughout the documentation examples and is associated with this class.
 
@@ -45,10 +45,10 @@ Gets or sets the rendering quality multiplier for the canvas.
 **Usage Examples:**
 ```javascript
 // Get current quality
-const currentQuality = pixalo.quality();
+const currentQuality = game.quality();
 
 // Set quality to 2x for high DPI displays
-pixalo.quality(2);
+game.quality(2);
 ```
 
 ---
@@ -66,13 +66,13 @@ Registers an event listener for specified event(s).
 **Usage Examples:**
 ```javascript
 // Single event
-pixalo.on('ready', () => console.log('Engine ready!'));
+game.on('ready', () => console.log('Engine ready!'));
 
 // Multiple events
-pixalo.on(['start', 'stop'], (data) => console.log('Game state changed'));
+game.on(['start', 'stop'], (data) => console.log('Game state changed'));
 
 // Object notation
-pixalo.on({
+game.on({
     'ready': () => console.log('Ready'),
     'update': (deltaTime) => console.log('Update:', deltaTime)
 });
@@ -89,10 +89,10 @@ Registers a one-time event listener that automatically removes itself after firs
 **Usage Examples:**
 ```javascript
 // Single one-time event
-pixalo.one('ready', () => console.log('This runs only once'));
+game.one('ready', () => console.log('This runs only once'));
 
 // Multiple one-time events
-pixalo.one(['start', 'render'], () => console.log('First occurrence'));
+game.one(['start', 'render'], () => console.log('First occurrence'));
 ```
 
 ### `trigger(eventName, data)`: Pixalo
@@ -106,10 +106,10 @@ Triggers all listeners registered for the specified event(s).
 **Usage Examples:**
 ```javascript
 // Trigger single event
-pixalo.trigger('custom-event', { score: 100 });
+game.trigger('custom-event', { score: 100 });
 
 // Trigger multiple events
-pixalo.trigger(['game-over', 'save-score'], playerData);
+game.trigger(['game-over', 'save-score'], playerData);
 ```
 
 ### `off(eventName, callback)`: Pixalo
@@ -123,13 +123,13 @@ Removes an event listener from specified event(s).
 **Usage Examples:**
 ```javascript
 const handler = () => console.log('Handler');
-pixalo.on('update', handler);
+game.on('update', handler);
 
 // Remove specific handler
-pixalo.off('update', handler);
+game.off('update', handler);
 
 // Remove from multiple events
-pixalo.off(['start', 'stop'], handler);
+game.off(['start', 'stop'], handler);
 ```
 
 ---
@@ -148,12 +148,12 @@ Creates a repeating timer that executes a callback at specified intervals.
 **Usage Examples:**
 ```javascript
 // Repeating timer (every 1000ms)
-const timerId = pixalo.timer(() => {
+const timerId = game.timer(() => {
     console.log('Timer tick');
 }, 1000);
 
 // One-time timer
-const oneTimeId = pixalo.timer(() => {
+const oneTimeId = game.timer(() => {
     console.log('Execute once');
 }, 2000, false);
 ```
@@ -169,7 +169,7 @@ Creates a one-time timer that executes a callback after specified delay.
 **Usage Examples:**
 ```javascript
 // Execute after 3 seconds
-pixalo.timeout(() => {
+game.timeout(() => {
     console.log('3 seconds passed');
 }, 3000);
 ```
@@ -183,9 +183,9 @@ Removes a timer by its ID.
 
 **Usage Examples:**
 ```javascript
-const timerId = pixalo.timer(() => console.log('tick'), 1000);
+const timerId = game.timer(() => console.log('tick'), 1000);
 // Later...
-pixalo.clearTimer(timerId);
+game.clearTimer(timerId);
 ```
 
 ### `delay(ms)` (async): Promise<void>
@@ -200,19 +200,19 @@ Returns a Promise that resolves after specified milliseconds.
 // Using with async/await
 async function gameSequence() {
     console.log('Starting...');
-    await pixalo.delay(2000);
+    await game.delay(2000);
     console.log('2 seconds later');
 }
 
 // Using with .then()
-pixalo.delay(1000).then(() => {
+game.delay(1000).then(() => {
     console.log('1 second passed');
 });
 ```
 
 ---
 
-## Background Management
+## [Background](https://github.com/pixalo/pixalo/wiki/Background) Management
 
 ### `addBackground(source, config = {})`: Pixalo
 Adds a background layer with specified source and configuration.
@@ -225,10 +225,10 @@ Adds a background layer with specified source and configuration.
 **Usage Examples:**
 ```javascript
 // Simple background
-pixalo.addBackground('background.jpg');
+game.addBackground('background.jpg');
 
 // Background with configuration
-pixalo.addBackground('sky', {
+game.addBackground('sky', {
     id: 'sky',
     parallax: 0.5,
     repeat: true
@@ -244,7 +244,7 @@ Removes a background layer by its ID.
 
 **Usage Examples:**
 ```javascript
-pixalo.removeBackground('sky');
+game.removeBackground('sky');
 ```
 
 ### `updateBackground(layerId, config)`: Pixalo
@@ -257,7 +257,7 @@ Updates configuration of an existing background layer.
 
 **Usage Examples:**
 ```javascript
-pixalo.updateBackground('sky', {
+game.updateBackground('sky', {
     parallax: 0.8,
     opacity: 0.5
 });
@@ -268,7 +268,7 @@ Removes all background layers.
 
 **Usage Examples:**
 ```javascript
-pixalo.clearBackgrounds();
+game.clearBackgrounds();
 ```
 
 ### `getBackground(layerId)`: Pixalo
@@ -280,7 +280,7 @@ Retrieves a background layer by its ID.
 
 **Usage Examples:**
 ```javascript
-const skyLayer = pixalo.getBackground('sky');
+const skyLayer = game.getBackground('sky');
 ```
 
 ### `setBackgroundOrder(layerId, zIndex)`: Pixalo
@@ -293,8 +293,8 @@ Sets the rendering order of a background layer.
 
 **Usage Examples:**
 ```javascript
-pixalo.setBackgroundOrder('mountains', 1);
-pixalo.setBackgroundOrder('clouds', 2);
+game.setBackgroundOrder('mountains', 1);
+game.setBackgroundOrder('clouds', 2);
 ```
 
 ### `setBackgroundVisible(layerId, visible)`: Pixalo
@@ -308,21 +308,21 @@ Sets the visibility of a background layer.
 **Usage Examples:**
 ```javascript
 // Hide background
-pixalo.setBackgroundVisible('rain', false);
+game.setBackgroundVisible('rain', false);
 // Show background
-pixalo.setBackgroundVisible('rain', true);
+game.setBackgroundVisible('rain', true);
 ```
 
 ---
 
-## Grid System
+## [Grid](https://github.com/pixalo/pixalo/wiki/Grid) System
 
 ### `enableGrid()`: Pixalo
 Enables the grid system for rendering.
 
 **Usage Examples:**
 ```javascript
-pixalo.enableGrid();
+game.enableGrid();
 ```
 
 ### `disableGrid()`: Pixalo
@@ -330,7 +330,7 @@ Disables the grid system rendering.
 
 **Usage Examples:**
 ```javascript
-pixalo.disableGrid();
+game.disableGrid();
 ```
 
 ### `toggleGrid()`: Pixalo
@@ -339,7 +339,7 @@ Toggles the grid system on/off.
 **Usage Examples:**
 ```javascript
 // Toggle grid visibility
-pixalo.toggleGrid();
+game.toggleGrid();
 ```
 
 ### `setGridSize(width, height = width)`: Pixalo
@@ -353,10 +353,10 @@ Sets the size of grid cells.
 **Usage Examples:**
 ```javascript
 // Square grid cells (32x32)
-pixalo.setGridSize(32);
+game.setGridSize(32);
 
 // Rectangular grid cells (32x64)
-pixalo.setGridSize(32, 64);
+game.setGridSize(32, 64);
 ```
 
 ### `setGridColors(color, majorColor)`: Pixalo
@@ -369,7 +369,7 @@ Sets the colors for grid lines and major grid lines.
 
 **Usage Examples:**
 ```javascript
-pixalo.setGridColors('#cccccc', '#333333');
+game.setGridColors('#cccccc', '#333333');
 ```
 
 ### `setGridLineWidth(lineWidth, majorLineWidth)`: Pixalo
@@ -382,7 +382,7 @@ Sets the line width for grid lines and major grid lines.
 
 **Usage Examples:**
 ```javascript
-pixalo.setGridLineWidth(1, 2);
+game.setGridLineWidth(1, 2);
 ```
 
 ### `setMajorGrid(every, color, lineWidth)`: Pixalo
@@ -397,7 +397,7 @@ Configures major grid lines that appear every N cells.
 **Usage Examples:**
 ```javascript
 // Major grid line every 10 cells
-pixalo.setMajorGrid(10, '#ff0000', 3);
+game.setMajorGrid(10, '#ff0000', 3);
 ```
 
 ### `setGridBounds(bounds)`: Pixalo
@@ -409,7 +409,7 @@ Sets the boundaries where grid should be rendered.
 
 **Usage Examples:**
 ```javascript
-pixalo.setGridBounds({
+game.setGridBounds({
     x: 0, y: 0,
     width: 1000, height: 800
 });
@@ -425,7 +425,7 @@ Sets the origin point for grid rendering.
 
 **Usage Examples:**
 ```javascript
-pixalo.setGridOrigin(100, 100);
+game.setGridOrigin(100, 100);
 ```
 
 ### `setGridVisibilityRange(minZoom, maxZoom)`: Pixalo
@@ -439,7 +439,7 @@ Sets the zoom range where grid is visible.
 **Usage Examples:**
 ```javascript
 // Grid visible between 0.5x and 2x zoom
-pixalo.setGridVisibilityRange(0.5, 2);
+game.setGridVisibilityRange(0.5, 2);
 ```
 
 ### `snapToGrid(x, y)`: Object
@@ -452,7 +452,7 @@ Snaps coordinates to the nearest grid intersection.
 
 **Usage Examples:**
 ```javascript
-const snapped = pixalo.snapToGrid(157, 243);
+const snapped = game.snapToGrid(157, 243);
 // Returns nearest grid coordinates
 ```
 
@@ -466,7 +466,7 @@ Gets the grid cell coordinates for given world coordinates.
 
 **Usage Examples:**
 ```javascript
-const cell = pixalo.getGridCell(100, 200);
+const cell = game.getGridCell(100, 200);
 // Returns {x: cellX, y: cellY}
 ```
 
@@ -480,7 +480,7 @@ Converts grid cell coordinates to world coordinates.
 
 **Usage Examples:**
 ```javascript
-const worldPos = pixalo.cellToWorld(5, 10);
+const worldPos = game.cellToWorld(5, 10);
 // Returns world coordinates for cell (5, 10)
 ```
 
@@ -493,7 +493,7 @@ Starts the game loop and resumes all timers and audio.
 
 **Usage Examples:**
 ```javascript
-pixalo.start();
+game.start();
 ```
 
 ### `stop()`: Pixalo
@@ -501,7 +501,7 @@ Stops the game loop and pauses all timers and audio.
 
 **Usage Examples:**
 ```javascript
-pixalo.stop();
+game.stop();
 ```
 
 ### `clear()`: void
@@ -509,7 +509,7 @@ Clears the canvas and fills it with background color.
 
 **Usage Examples:**
 ```javascript
-pixalo.clear();
+game.clear();
 ```
 
 ### `reset()`: void
@@ -518,7 +518,7 @@ Resets the engine state, clearing all entities, events, and timers.
 **Usage Examples:**
 ```javascript
 // Complete engine reset
-pixalo.reset();
+game.reset();
 ```
 
 ---
@@ -530,7 +530,7 @@ Enables the debug overlay and entity debug visualization.
 
 **Usage Examples:**
 ```javascript
-pixalo.enableDebugger();
+game.enableDebugger();
 ```
 
 ### `disableDebugger()`: Pixalo
@@ -538,7 +538,7 @@ Disables the debug overlay and entity debug visualization.
 
 **Usage Examples:**
 ```javascript
-pixalo.disableDebugger();
+game.disableDebugger();
 ```
 
 ### `log(...args)`: Pixalo
@@ -550,7 +550,7 @@ Logs debug information to console (only when debugger is active).
 
 **Usage Examples:**
 ```javascript
-pixalo.log('Player position:', player.x, player.y);
+game.log('Player position:', player.x, player.y);
 ```
 
 ### `info(...args)`: Pixalo
@@ -562,7 +562,7 @@ Logs info message to console (only when debugger is active).
 
 **Usage Examples:**
 ```javascript
-pixalo.info('Game started successfully');
+game.info('Game started successfully');
 ```
 
 ### `warn(...args)`: Pixalo
@@ -574,7 +574,7 @@ Logs warning message to console (only when debugger is active).
 
 **Usage Examples:**
 ```javascript
-pixalo.warn('Low performance detected');
+game.warn('Low performance detected');
 ```
 
 ### `error(...args)`: Pixalo
@@ -586,7 +586,7 @@ Logs error message to console (only when debugger is active).
 
 **Usage Examples:**
 ```javascript
-pixalo.error('Failed to load asset:', assetId);
+game.error('Failed to load asset:', assetId);
 ```
 
 ---
@@ -606,15 +606,15 @@ Loads an asset (image, spritesheet, tiles, or audio) asynchronously.
 **Usage Examples:**
 ```javascript
 // Load image
-await pixalo.loadAsset('image', 'player', 'path/player.png');
+await game.loadAsset('image', 'player', 'path/player.png');
 
 // Load spritesheet
-await pixalo.loadAsset('spritesheet', 'character', 'path/char.png', {
+await game.loadAsset('spritesheet', 'character', 'path/char.png', {
     columns: 4, rows: 2, width: 32, height: 32
 });
 
 // Load tileset
-await pixalo.loadAsset('tiles', 'terrain', 'path/tiles.png', {
+await game.loadAsset('tiles', 'terrain', 'path/tiles.png', {
     tileSize: 32,
     tiles: {
         grass: [0, 0],
@@ -623,7 +623,7 @@ await pixalo.loadAsset('tiles', 'terrain', 'path/tiles.png', {
 });
 
 // Load audio
-await pixalo.loadAsset('audio', 'bgm', 'music.mp3', {
+await game.loadAsset('audio', 'bgm', 'music.mp3', {
     loop: true, volume: 0.8
 });
 ```
@@ -637,7 +637,7 @@ Retrieves a loaded asset by its ID.
 
 **Usage Examples:**
 ```javascript
-const playerAsset = pixalo.getAsset('player');
+const playerAsset = game.getAsset('player');
 ```
 
 ### `deleteAsset(id)`: Pixalo
@@ -649,7 +649,7 @@ Removes an asset from memory.
 
 **Usage Examples:**
 ```javascript
-pixalo.deleteAsset('old-texture');
+game.deleteAsset('old-texture');
 ```
 
 ### `clearAssets()`: Pixalo
@@ -658,12 +658,12 @@ Removes all loaded assets from memory.
 **Usage Examples:**
 ```javascript
 // Clear all assets (useful for level transitions)
-pixalo.clearAssets();
+game.clearAssets();
 ```
 
 ---
 
-## Entity Management
+## [Entity](https://github.com/pixalo/pixalo/wiki/Entity) Management
 
 ### `defineAnimation(name, keyframes, options = {})`: Pixalo
 Defines a reusable animation that can be applied to entities.
@@ -676,7 +676,7 @@ Defines a reusable animation that can be applied to entities.
 
 **Usage Examples:**
 ```javascript
-pixalo.defineAnimation('fadeIn', [
+game.defineAnimation('fadeIn', [
     { opacity: 0, offset: 0 },
     { opacity: 1, offset: 1 }
 ], {
@@ -685,7 +685,7 @@ pixalo.defineAnimation('fadeIn', [
 });
 ```
 
-### `append(id, config = {})`: Entity
+### `append(id, config = {})`: [Entity](https://github.com/pixalo/pixalo/wiki/Entity)
 Creates and adds an entity to the game world.
 
 | Name | Type | Default |
@@ -695,17 +695,9 @@ Creates and adds an entity to the game world.
 
 **Usage Examples:**
 ```javascript
-// Simple entity
-const player = pixalo.append('player', {
+const player = game.append('player', {
     x: 100, y: 100,
     width: 32, height: 32
-});
-
-// Entity with image
-pixalo.append('enemy', {
-    x: 200, y: 150,
-    asset: 'enemy-sprite',
-    physics: { mass: 1 }
 });
 ```
 
@@ -714,7 +706,7 @@ Returns a Map of all entities in the game world.
 
 **Usage Examples:**
 ```javascript
-const entities = pixalo.getAllEntities();
+const entities = game.getAllEntities();
 console.log(`Total entities: ${entities.size}`);
 ```
 
@@ -723,11 +715,11 @@ Returns an array of entities sorted by their z-index (back to front).
 
 **Usage Examples:**
 ```javascript
-const sortedEntities = pixalo.getSortedEntitiesByZIndex();
+const sortedEntities = game.getSortedEntitiesByZIndex();
 // Entities ordered by rendering depth
 ```
 
-### `find(entityId)`: Entity | undefined
+### `find(entityId)`: [Entity](https://github.com/pixalo/pixalo/wiki/Entity) | undefined
 Finds and returns an entity by its ID.
 
 | Name | Type | Default |
@@ -736,7 +728,7 @@ Finds and returns an entity by its ID.
 
 **Usage Examples:**
 ```javascript
-const player = pixalo.find('player');
+const player = game.find('player');
 if (player) {
     player.move(10, 0);
 }
@@ -751,7 +743,7 @@ Finds all entities that have the specified CSS class.
 
 **Usage Examples:**
 ```javascript
-const enemies = pixalo.findByClass('enemy');
+const enemies = game.findByClass('enemy');
 enemies.forEach(enemy => enemy.kill());
 ```
 
@@ -764,7 +756,7 @@ Checks if the given object is an Entity instance.
 
 **Usage Examples:**
 ```javascript
-if (pixalo.isEntity(someObject)) {
+if (game.isEntity(someObject)) {
     someObject.show();
 }
 ```
@@ -779,7 +771,7 @@ Removes an entity from the game world.
 **Usage Examples:**
 ```javascript
 // Remove enemy entity
-pixalo.kill('enemy-1');
+game.kill('enemy-1');
 ```
 
 ---
@@ -791,7 +783,7 @@ Enables the collision detection system.
 
 **Usage Examples:**
 ```javascript
-pixalo.enableCollisions();
+game.enableCollisions();
 ```
 
 ### `disableCollisions()`: Pixalo
@@ -799,7 +791,7 @@ Disables the collision detection system.
 
 **Usage Examples:**
 ```javascript
-pixalo.disableCollisions();
+game.disableCollisions();
 ```
 
 ### `checkCollision(entity1, entity2)`: Object | Boolean
@@ -812,9 +804,9 @@ Checks collision between two specific entities.
 
 **Usage Examples:**
 ```javascript
-const player = pixalo.find('player');
-const enemy = pixalo.find('enemy');
-const collision = pixalo.checkCollision(player, enemy);
+const player = game.find('player');
+const enemy = game.find('enemy');
+const collision = game.checkCollision(player, enemy);
 
 if (collision) {
     console.log('Collision detected!');
@@ -831,13 +823,13 @@ Checks collisions between two groups of entities.
 
 **Usage Examples:**
 ```javascript
-const bullets = pixalo.findByClass('bullet');
-const enemies = pixalo.findByClass('enemy');
-const collision = pixalo.checkGroupCollision(bullets, enemies);
+const bullets = game.findByClass('bullet');
+const enemies = game.findByClass('enemy');
+const collision = game.checkGroupCollision(bullets, enemies);
 
 if (collision) {
-    pixalo.kill(collision.entity1.id);
-    pixalo.kill(collision.entity2.id);
+    game.kill(collision.entity1.id);
+    game.kill(collision.entity2.id);
 }
 ```
 
@@ -854,9 +846,9 @@ Creates a new tile map with specified configuration.
 
 **Usage Examples:**
 ```javascript
-const tileMap = pixalo.createTileMap({
+const tileMap = game.createTileMap({
     layers: {
-        ground: pixalo.tileMap.fillBoxWith('G'),
+        ground: game.tileMap.fillBoxWith('G'),
         objects: [
             'WWWWWWWWWWWWWWWWWWW',
             'W                 W',
@@ -884,7 +876,7 @@ Sets the active tile map for rendering.
 
 **Usage Examples:**
 ```javascript
-pixalo.renderTileMap(tileMap);
+game.renderTileMap(tileMap);
 ```
 
 ### `addTile(layer, symbol, x = 0, y = 0)`: Pixalo
@@ -900,10 +892,10 @@ Adds a tile to the specified layer at given coordinates.
 **Usage Examples:**
 ```javascript
 // Add grass tile at position (5, 3)
-pixalo.addTile('ground', 'grass', 5, 3);
+game.addTile('ground', 'grass', 5, 3);
 
 // Add tile at origin
-pixalo.addTile('background', 'sky');
+game.addTile('background', 'sky');
 ```
 
 ### `exportTileMap(layer)`: Object
@@ -916,15 +908,15 @@ Exports tile map data for specified layer or all layers.
 **Usage Examples:**
 ```javascript
 // Export specific layer
-const groundData = pixalo.exportTileMap('ground');
+const groundData = game.exportTileMap('ground');
 
 // Export all layers
-const allData = pixalo.exportTileMap();
+const allData = game.exportTileMap();
 ```
 
 ---
 
-## Particle System
+## [Particle](https://github.com/pixalo/pixalo/wiki/Particle) System
 
 ### `createEmitter(id, config)`: Object
 Creates a particle emitter with specified configuration.
@@ -936,7 +928,7 @@ Creates a particle emitter with specified configuration.
 
 **Usage Examples:**
 ```javascript
-const explosion = pixalo.createEmitter('explosion', {
+const explosion = game.createEmitter('explosion', {
     x: 200, y: 150,
     particleCount: 50,
     speed: { min: 100, max: 300 },
@@ -969,11 +961,11 @@ Takes a screenshot of the current canvas state.
 **Usage Examples:**
 ```javascript
 // Simple screenshot
-const screenshot = pixalo.shot();
+const screenshot = game.shot();
 console.log(screenshot.dataURL);
 
 // High quality JPEG with download
-pixalo.shot({
+game.shot({
     format: 'jpeg',
     quality: 0.9,
     download: true,
@@ -981,13 +973,345 @@ pixalo.shot({
 });
 
 // Custom background
-const shot = pixalo.shot({
+const shot = game.shot({
     backgroundColor: '#000000',
     format: 'png'
 });
 
 // Clean up blob URL when done
 shot.revoke();
+```
+
+---
+
+## Canvas Management
+
+### `resize(width, height)`: Pixalo
+Manually resizes the canvas to specified dimensions.
+
+| Name | Type | Default |
+|------|------|---------|
+| width | Number | - |
+| height | Number | - |
+
+**Usage Examples:**
+```javascript
+// Resize canvas to 1024x768
+game.resize(1024, 768);
+```
+
+---
+
+## Input System
+
+### `isPointInEntity(x, y, entity)`: Boolean
+Checks if a point (x, y) is inside the specified entity's bounds.
+
+| Name | Type | Default |
+|------|------|---------|
+| x | Number | - |
+| y | Number | - |
+| entity | Entity | - |
+
+**Usage Examples:**
+```javascript
+const player = game.find('player');
+const isInside = game.isPointInEntity(100, 150, player);
+if (isInside) {
+    console.log('Point is inside player entity');
+}
+```
+
+---
+
+## Color Utilities
+
+### `hexToRgb(hex)`: Object | null
+Converts a hexadecimal color to RGB object.
+
+| Name | Type | Default |
+|------|------|---------|
+| hex | String | - |
+
+**Usage Examples:**
+```javascript
+const rgb = game.hexToRgb('#ff6600');
+// Returns: {r: 255, g: 102, b: 0}
+```
+
+### `rgbToHex(r, g, b)`: String
+Converts RGB values to hexadecimal color string.
+
+| Name | Type | Default |
+|------|------|---------|
+| r | Number | - |
+| g | Number | - |
+| b | Number | - |
+
+**Usage Examples:**
+```javascript
+const hex = game.rgbToHex(255, 102, 0);
+// Returns: '#ff6600'
+```
+
+### `hslToRgb(h, s, l)`: Object
+Converts HSL values to RGB object.
+
+| Name | Type | Default |
+|------|------|---------|
+| h | Number | - |
+| s | Number | - |
+| l | Number | - |
+
+**Usage Examples:**
+```javascript
+const rgb = game.hslToRgb(0.6, 0.8, 0.5);
+// Returns: {r: 51, g: 153, b: 204}
+```
+
+### `randHex(includeAlpha = false)`: String
+Generates a random hexadecimal color.
+
+| Name | Type | Default |
+|------|------|---------|
+| includeAlpha | Boolean | false |
+
+**Usage Examples:**
+```javascript
+// Random hex color
+const color = game.randHex();
+// Returns: '#a3b2c1'
+
+// Random hex with alpha
+const colorWithAlpha = game.randHex(true);
+// Returns: '#a3b2c1ff'
+```
+
+### `randRgb(includeAlpha = false)`: String
+Generates a random RGB color string.
+
+| Name | Type | Default |
+|------|------|---------|
+| includeAlpha | Boolean | false |
+
+**Usage Examples:**
+```javascript
+// Random RGB color
+const color = game.randRgb();
+// Returns: 'rgb(163, 178, 193)'
+
+// Random RGBA color
+const colorWithAlpha = game.randRgb(true);
+// Returns: 'rgba(163, 178, 193, 0.75)'
+```
+
+### `randHsl(options = {}, includeAlpha = false)`: String
+Generates a random HSL color with customizable ranges.
+
+| Name | Type | Default |
+|------|------|---------|
+| options | Object | {} |
+| includeAlpha | Boolean | false |
+
+**Options Object Properties:**
+- `hueRange`: Array [min, max] - Default: [0, 360]
+- `saturationRange`: Array [min, max] - Default: [0, 100]
+- `lightnessRange`: Array [min, max] - Default: [0, 100]
+
+**Usage Examples:**
+```javascript
+// Random HSL color
+const color = game.randHsl();
+// Returns: 'hsl(240, 65%, 45%)'
+
+// Custom ranges
+const warmColor = game.randHsl({
+    hueRange: [0, 60], // Red to yellow
+    saturationRange: [70, 100],
+    lightnessRange: [40, 70]
+});
+
+// With alpha
+const colorWithAlpha = game.randHsl({}, true);
+// Returns: 'hsla(240, 65%, 45%, 0.8)'
+```
+
+### `adjustAlpha(colorString, multiplier)`: String
+Adjusts the alpha (opacity) of a color string.
+
+| Name | Type | Default |
+|------|------|---------|
+| colorString | String | - |
+| multiplier | Number | - |
+
+**Usage Examples:**
+```javascript
+// Make color more transparent
+const faded = game.adjustAlpha('rgba(255, 100, 50, 1.0)', 0.5);
+// Returns: 'rgba(255, 100, 50, 0.5)'
+
+// Works with hex colors too
+const fadedHex = game.adjustAlpha('#ff6432', 0.3);
+// Returns: 'rgba(255, 100, 50, 0.15)'
+```
+
+---
+
+## Mathematical Utilities
+
+### `getDistance(x1, y1, x2, y2)`: Number
+Calculates the Euclidean distance between two points.
+
+| Name | Type | Default |
+|------|------|---------|
+| x1 | Number | - |
+| y1 | Number | - |
+| x2 | Number | - |
+| y2 | Number | - |
+
+**Usage Examples:**
+```javascript
+const distance = game.getDistance(0, 0, 100, 100);
+// Returns: 141.42135623730952
+```
+
+### `randBetween(min, max)`: Number
+Generates a random integer between min and max (inclusive).
+
+| Name | Type | Default |
+|------|------|---------|
+| min | Number | - |
+| max | Number | - |
+
+**Usage Examples:**
+```javascript
+const randomNum = game.randBetween(1, 10);
+// Returns: random integer between 1 and 10
+```
+
+### `clamp(value, min, max)`: Number
+Constrains a value between minimum and maximum bounds.
+
+| Name | Type | Default |
+|------|------|---------|
+| value | Number | - |
+| min | Number | - |
+| max | Number | - |
+
+**Usage Examples:**
+```javascript
+const clamped = game.clamp(150, 0, 100);
+// Returns: 100
+
+const clamped2 = game.clamp(-50, 0, 100);
+// Returns: 0
+```
+
+### `lerp(start, end, amount)`: Number
+Performs linear interpolation between two values.
+
+| Name | Type | Default |
+|------|------|---------|
+| start | Number | - |
+| end | Number | - |
+| amount | Number | - |
+
+**Usage Examples:**
+```javascript
+// 50% between 0 and 100
+const interpolated = game.lerp(0, 100, 0.5);
+// Returns: 50
+
+// Animation interpolation
+const position = game.lerp(startX, endX, animationProgress);
+```
+
+### `degToRad(degrees)`: Number
+Converts degrees to radians.
+
+| Name | Type | Default |
+|------|------|---------|
+| degrees | Number | - |
+
+**Usage Examples:**
+```javascript
+const radians = game.degToRad(90);
+// Returns: 1.5707963267948966 (π/2)
+```
+
+### `radToDeg(radians)`: Number
+Converts radians to degrees.
+
+| Name | Type | Default |
+|------|------|---------|
+| radians | Number | - |
+
+**Usage Examples:**
+```javascript
+const degrees = game.radToDeg(Math.PI);
+// Returns: 180
+```
+
+### `getAngle(x1, y1, x2, y2)`: Number
+Calculates the angle (in radians) from point 1 to point 2.
+
+| Name | Type | Default |
+|------|------|---------|
+| x1 | Number | - |
+| y1 | Number | - |
+| x2 | Number | - |
+| y2 | Number | - |
+
+**Usage Examples:**
+```javascript
+const angle = game.getAngle(0, 0, 100, 100);
+// Returns: 0.7853981633974483 (45 degrees in radians)
+```
+
+### `rotatePoint(centerX, centerY, pointX, pointY, angle)`: Object
+Rotates a point around a center point by specified angle (in degrees).
+
+| Name | Type | Default |
+|------|------|---------|
+| centerX | Number | - |
+| centerY | Number | - |
+| pointX | Number | - |
+| pointY | Number | - |
+| angle | Number | - |
+
+**Usage Examples:**
+```javascript
+// Rotate point (100, 0) around origin by 90 degrees
+const rotated = game.rotatePoint(0, 0, 100, 0, 90);
+// Returns: {x: 0, y: 100}
+```
+
+---
+
+## Async Utilities
+
+### `wait(...args)` (async): Promise<Array>
+Waits for multiple promises to complete and returns their results.
+
+| Name | Type | Default |
+|------|------|---------|
+| ...args | Promise\|Array\|Any | - |
+
+**Usage Examples:**
+```javascript
+// Wait for multiple asset loads
+const results = await game.wait(
+    game.loadAsset('image', 'player', 'player.png'),
+    game.loadAsset('audio', 'bgm', 'music.mp3'),
+    game.delay(1000)
+);
+
+// Wait for nested arrays of promises
+const results2 = await game.wait([
+    promise1,
+    [promise2, promise3],
+    promise4
+]);
 ```
 
 ---
@@ -1006,13 +1330,13 @@ Sends data to worker thread (only available in worker mode).
 **Usage Examples:**
 ```javascript
 // Simple message to worker
-pixalo.workerSend({
+game.workerSend({
     action: 'custom_action',
     payload: { score: 100 }
 });
 
 // Send and wait for response
-pixalo.workerSend({
+game.workerSend({
     action: 'calculate_physics'
 }, 'physics_calculated', (response) => {
     console.log('Physics calculated:', response.data);
