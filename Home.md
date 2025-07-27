@@ -85,7 +85,7 @@ game.shot({
 });
 ```
 
-### Entity System
+### [Entity](https://github.com/pixalo/pixalo/wiki/Entity) System
 
 ```javascript
 // Create and add an entity
@@ -144,11 +144,11 @@ game.setGridSize(64, 32);
 game.setGridColors('#333333', '#666666');
 ```
 
-### Tile Maps
+### [Tile Maps](https://github.com/pixalo/pixalo/wiki/TileMap)
 
 ```javascript
 // Create a tile map
-const tilemap = await game.createTileMap({
+const tilemap = game.createTileMap({
     layers: {
         ground: game.tileMap.fillBoxWith('G'),
         objects: [
@@ -220,21 +220,12 @@ game.warn('Warning message');
 game.error('Error message');
 ```
 
-## 🎵 Audio System
+## 🎵 [Audio](https://github.com/pixalo/pixalo/wiki/AudioManager) System
 
 ```javascript
 await game.audio.play('sound-effect', {
     volume: 0.8,
     loop: false
-});
-
-// When two living things come close to each other, a specific song is heard.
-await pixalo.audio.play('music', {
-    volume: 0
-});
-game.audio.setSpatialRelation('music', entity1, entity2, {
-    maxDistance: 600,
-    curve: v => Math.pow(1 - v, 3)
 });
 ```
 
@@ -264,7 +255,7 @@ game.on(['mousemove', 'touchmove'], event => {
     const dx = event.screenX - lastScreenPos.x;
     const dy = event.screenY - lastScreenPos.y;
 
-    game.camera.moveBy(-dx, -dy, true).cancelFollow();
+    game.camera.cancelFollow().moveBy(-dx, -dy, true);
 
     lastScreenPos = {x: event.screenX, y: event.screenY};
 });
