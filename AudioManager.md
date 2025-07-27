@@ -1,4 +1,5 @@
 AudioManager is a comprehensive audio management class designed for web applications that provides advanced audio playback capabilities including spatial audio, instance management, and worker thread support. It utilizes the Web Audio API to deliver high-quality audio experiences with features like 3D positioning, volume control, and batch operations.
+
 ## Public Methods
 
 ### async load(id, src, config): Promise\<{asset: AudioBuffer, config: Object}\>
@@ -14,8 +15,7 @@ Loads an audio asset from a URL and stores it with the specified ID for later pl
 
 **Usage Example:**
 ```javascript
-const audioManager = new AudioManager();
-await audioManager.load('bgMusic', '/audio/background.mp3', {
+await game.audio.load('bgMusic', '/audio/background.mp3', {
     volume: 0.8,
     loop: true,
     autoplay: false
@@ -34,7 +34,7 @@ Plays a loaded audio asset with optional configuration overrides.
 
 **Usage Example:**
 ```javascript
-const playback = await audioManager.play('bgMusic', {
+const playback = await game.audio.play('bgMusic', {
     volume: 0.5,
     loop: false
 });
@@ -51,9 +51,9 @@ Pauses an audio instance or the first active instance of an asset.
 
 **Usage Example:**
 ```javascript
-audioManager.pause('bgMusic');
+game.audio.pause('bgMusic');
 // or pause by instance ID
-audioManager.pause('instance_123');
+game.audio.pause('instance_123');
 ```
 
 ### resume(id): AudioManager
@@ -66,7 +66,7 @@ Resumes a paused audio instance or the first paused instance of an asset.
 
 **Usage Example:**
 ```javascript
-audioManager.resume('bgMusic');
+game.audio.resume('bgMusic');
 ```
 
 ### stop(id): AudioManager
@@ -79,7 +79,7 @@ Stops an audio instance or the first active instance of an asset.
 
 **Usage Example:**
 ```javascript
-audioManager.stop('bgMusic');
+game.audio.stop('bgMusic');
 ```
 
 ### stopAsset(assetId): AudioManager
@@ -92,10 +92,10 @@ Stops all instances of a specific audio asset.
 
 **Usage Example:**
 ```javascript
-audioManager.stopAsset('bgMusic');
+game.audio.stopAsset('bgMusic');
 ```
 
-### setVolume (id, volume): AudioManager
+### setVolume(id, volume): AudioManager
 
 Sets the volume for a specific audio instance or asset.
 
@@ -106,7 +106,7 @@ Sets the volume for a specific audio instance or asset.
 
 **Usage Example:**
 ```javascript
-audioManager.setVolume('bgMusic', 0.3);
+game.audio.setVolume('bgMusic', 0.3);
 ```
 
 ### setAssetVolume(assetId, volume): AudioManager
@@ -120,10 +120,10 @@ Sets the volume for all instances of a specific audio asset.
 
 **Usage Example:**
 ```javascript
-audioManager.setAssetVolume('bgMusic', 0.7);
+game.audio.setAssetVolume('bgMusic', 0.7);
 ```
 
-### setMasterVolume (volume): AudioManager
+### setMasterVolume(volume): AudioManager
 
 Sets the master volume that affects all audio instances.
 
@@ -133,10 +133,10 @@ Sets the master volume that affects all audio instances.
 
 **Usage Example:**
 ```javascript
-audioManager.setMasterVolume(0.5);
+game.audio.setMasterVolume(0.5);
 ```
 
-### setListenerPosition (x, y, z): AudioManager
+### setListenerPosition(x, y, z): AudioManager
 
 Sets the position of the 3D audio listener.
 
@@ -148,10 +148,10 @@ Sets the position of the 3D audio listener.
 
 **Usage Example:**
 ```javascript
-audioManager.setListenerPosition(10, 5, 0);
+game.audio.setListenerPosition(10, 5, 0);
 ```
 
-### setListenerOrientation (forwardX, forwardY, forwardZ, upX, upY, upZ): AudioManager
+### setListenerOrientation(forwardX, forwardY, forwardZ, upX, upY, upZ): AudioManager
 
 Sets the orientation of the 3D audio listener.
 
@@ -166,7 +166,7 @@ Sets the orientation of the 3D audio listener.
 
 **Usage Example:**
 ```javascript
-audioManager.setListenerOrientation(0, 0, -1, 0, 1, 0);
+game.audio.setListenerOrientation(0, 0, -1, 0, 1, 0);
 ```
 
 ### setSpatialPosition(id, x, y, z): AudioManager
@@ -182,10 +182,10 @@ Sets the 3D position of a spatial audio source.
 
 **Usage Example:**
 ```javascript
-audioManager.setSpatialPosition('spatialSound', 5, 0, -3);
+game.audio.setSpatialPosition('spatialSound', 5, 0, -3);
 ```
 
-### setSpatialOrientation (id, x, y, z): AudioManager
+### setSpatialOrientation(id, x, y, z): AudioManager
 
 Sets the 3D orientation of a spatial audio source.
 
@@ -198,7 +198,7 @@ Sets the 3D orientation of a spatial audio source.
 
 **Usage Example:**
 ```javascript
-audioManager.setSpatialOrientation('spatialSound', 1, 0, 0);
+game.audio.setSpatialOrientation('spatialSound', 1, 0, 0);
 ```
 
 ### async playSpatial(assetId, x, y, z, options): Promise\<{instanceId: string, assetId: string, source: AudioBufferSourceNode, gainNode: GainNode, spatialNodes: Object}\>
@@ -216,7 +216,7 @@ Plays an audio asset with 3D spatial positioning.
 
 **Usage Example:**
 ```javascript
-const spatial = await audioManager.playSpatial('footsteps', 10, 0, -5, {
+const spatial = await game.audio.playSpatial('footsteps', 10, 0, -5, {
     volume: 0.8,
     loop: true
 });
@@ -233,7 +233,7 @@ Updates spatial audio properties for an audio instance.
 
 **Usage Example:**
 ```javascript
-audioManager.updateSpatial('spatialSound', {
+game.audio.updateSpatial('spatialSound', {
     position: {x: 2, y: 1, z: -1},
     orientation: {x: 0, y: 1, z: 0},
     volume: 0.6
@@ -250,7 +250,7 @@ Checks if an audio instance or asset is currently playing.
 
 **Usage Example:**
 ```javascript
-if (audioManager.isPlaying('bgMusic')) {
+if (game.audio.isPlaying('bgMusic')) {
     console.log('Background music is playing');
 }
 ```
@@ -265,7 +265,7 @@ Returns information about all instances of a specific audio asset.
 
 **Usage Example:**
 ```javascript
-const instances = audioManager.getAssetInstances('bgMusic');
+const instances = game.audio.getAssetInstances('bgMusic');
 instances.forEach(instance => {
     console.log(`Instance ${instance.instanceId}: ${instance.isPlaying ? 'playing' : 'stopped'}`);
 });
@@ -281,7 +281,7 @@ Returns the duration of an audio asset in seconds.
 
 **Usage Example:**
 ```javascript
-const duration = audioManager.getDuration('bgMusic');
+const duration = game.audio.getDuration('bgMusic');
 console.log(`Duration: ${duration} seconds`);
 ```
 
@@ -295,7 +295,7 @@ Returns the current playback time of an audio instance or asset.
 
 **Usage Example:**
 ```javascript
-const currentTime = audioManager.getCurrentTime('bgMusic');
+const currentTime = game.audio.getCurrentTime('bgMusic');
 console.log(`Current time: ${currentTime} seconds`);
 ```
 
@@ -309,7 +309,7 @@ Returns the distance between a spatial audio source and the listener.
 
 **Usage Example:**
 ```javascript
-const distance = audioManager.getDistance('spatialSound');
+const distance = game.audio.getDistance('spatialSound');
 if (distance !== null) {
     console.log(`Distance: ${distance} units`);
 }
@@ -321,7 +321,7 @@ Mutes all currently playing audio instances.
 
 **Usage Example:**
 ```javascript
-audioManager.muteAll();
+game.audio.muteAll();
 ```
 
 ### unmuteAll(): AudioManager
@@ -330,7 +330,7 @@ Unmutes all audio instances, restoring their original volumes.
 
 **Usage Example:**
 ```javascript
-audioManager.unmuteAll();
+game.audio.unmuteAll();
 ```
 
 ### pauseAll(): AudioManager
@@ -339,7 +339,7 @@ Pauses all currently playing audio instances.
 
 **Usage Example:**
 ```javascript
-audioManager.pauseAll();
+game.audio.pauseAll();
 ```
 
 ### resumeAll(): AudioManager
@@ -348,7 +348,7 @@ Resumes all paused audio instances.
 
 **Usage Example:**
 ```javascript
-audioManager.resumeAll();
+game.audio.resumeAll();
 ```
 
 ### stopAll(): AudioManager
@@ -357,7 +357,7 @@ Stops all audio instances and clears the instance registry.
 
 **Usage Example:**
 ```javascript
-audioManager.stopAll();
+game.audio.stopAll();
 ```
 
 ### cleanup(): AudioManager
@@ -366,5 +366,5 @@ Performs complete cleanup by stopping all audio, clearing assets, and closing th
 
 **Usage Example:**
 ```javascript
-audioManager.cleanup();
+game.audio.cleanup();
 ```
