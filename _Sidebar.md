@@ -1,0 +1,1 @@
+![Pixalo banner](https://github.com/pixalo/pixalo/blob/main/assets/banner.png)
